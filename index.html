@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clearing the Sky: Space Debris and How We Can Remove It</title>
+  <!-- Google Charts library (Lab H3) -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    :root {
+      --navy: #0b1d3a;
+      --navy-2: #13294f;
+      --accent: #f28c28;
+      --accent-dark: #b85f0e;
+      --text: #1d2433;
+      --muted: #5a6478;
+      --card: #ffffff;
+      --line: #dde3ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 0%, #1c3768 0%, var(--navy) 55%) fixed;
+    }
+    /* Reading progress bar (interactive element) */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 5px; width: 0;
+      background: var(--accent); z-index: 100;
+    }
+    .banner { display: block; width: 100%; max-height: 160px; object-fit: contain; background: #fff; }
+    header.hero {
+      text-align: center; color: #fff; padding: 48px 20px 36px;
+    }
+    header.hero h1 { font-size: 2.4em; line-height: 1.2; margin: 0 0 12px; }
+    header.hero p { color: #c9d6ee; margin: 0; font-size: 1.05em; }
+    .wrap {
+      max-width: 1150px; margin: 0 auto 60px; padding: 0 20px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start;
+    }
+    nav.toc {
+      position: sticky; top: 20px;
+      background: var(--navy-2); color: #fff; border-radius: 12px; padding: 20px;
+      font-size: 0.92em;
+    }
+    nav.toc h2 { font-size: 1.1em; margin: 0 0 10px; color: var(--accent); }
+    nav.toc ol { margin: 0; padding-left: 20px; }
+    nav.toc a { color: #e6edf9; text-decoration: none; display: block; padding: 3px 0; }
+    nav.toc a:hover, nav.toc a.active { color: var(--accent); }
+    main { min-width: 0; }
+    section.card {
+      background: var(--card); border-radius: 12px; padding: 28px 36px;
+      margin-bottom: 24px; box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+    h2 { color: var(--navy); border-bottom: 3px solid var(--accent); padding-bottom: 6px; margin-top: 0; }
+    h3 { color: var(--navy-2); margin-bottom: 4px; }
+    a { color: #1957b8; }
+    a.cite { text-decoration: none; border-bottom: 1px dotted #1957b8; }
+    .abstract { background: #f4f7fc; border-left: 5px solid var(--accent); padding: 16px 20px; border-radius: 6px; }
+    figure { margin: 24px 0; }
+    #debrisChart { width: 100%; height: 340px; }
+    figcaption, caption { font-size: 0.9em; color: var(--muted); text-align: left; margin-top: 8px; }
+    caption { caption-side: top; margin-bottom: 8px; font-weight: bold; color: var(--navy-2); }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.92em; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--navy-2); color: #fff; }
+    tr:nth-child(even) td { background: #f7f9fd; }
+    .ok { color: #1a7f37; font-weight: bold; }
+    .part { color: var(--accent-dark); font-weight: bold; }
+    video { width: 100%; max-width: 800px; border-radius: 8px; background: #000; display: block; margin: 0 auto; }
+    .refs li { margin-bottom: 12px; word-break: break-word; }
+    .refs li:target { background: #fff4e6; border-radius: 4px; }
+    /* Quiz (interactive element) */
+    .quiz-q { margin: 16px 0 6px; font-weight: bold; }
+    .quiz button {
+      font: inherit; font-size: 0.9em; margin: 4px 6px 4px 0; padding: 6px 14px;
+      border: 2px solid var(--navy-2); background: #fff; border-radius: 20px; cursor: pointer;
+    }
+    .quiz button:hover { background: #eef3fb; }
+    .quiz button.right { background: #1a7f37; border-color: #1a7f37; color: #fff; }
+    .quiz button.wrong { background: #c62828; border-color: #c62828; color: #fff; }
+    .quiz .feedback { font-size: 0.9em; color: var(--muted); min-height: 1.4em; }
+    .meta { text-align: center; color: #c9d6ee; font-size: 0.9em; }
+    .meta #last-updated, .meta #totalWordCount { color: #fff; font-weight: bold; margin: 6px 0; }
+    .meta button {
+      font: inherit; padding: 8px 16px; border: 0; border-radius: 6px;
+      background: var(--accent); color: #fff; cursor: pointer;
+    }
+    #toTop {
+      position: fixed; right: 20px; bottom: 20px; display: none;
+      background: var(--accent); color: #fff; border: 0; border-radius: 50%;
+      width: 48px; height: 48px; font-size: 22px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; }
+      nav.toc { position: static; }
+      section.card { padding: 22px 20px; }
+      header.hero h1 { font-size: 1.8em; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+
+  <!-- University banner (upload WebBanner2026.png from SurreyLearn into the same GitHub folder) -->
+  <img class="banner" src="WebBanner2026.png" alt="University of Surrey banner">
+
+  <header class="hero" id="top">
+    <h1>Clearing the Sky: How Space Debris Threatens Satellites and How We Can Remove It</h1>
+    <p>FEPS Foundation Year Conference Project &middot; ENG0018 Computer Laboratory &middot; 2026</p>
+  </header>
+
+  <div class="wrap">
+    <!-- Table of contents with links to each section -->
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#scale">How big is the problem?</a></li>
+        <li><a href="#kessler">The Kessler Syndrome</a></li>
+        <li><a href="#removal">Cleaning up: active debris removal</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+        <li><a href="#presentation">Presentation</a></li>
+        <li><a href="#quiz">Test yourself</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <!-- ABSTRACT (not included in the word count) -->
+      <section class="card" id="abstract">
+        <h2>Abstract</h2>
+        <p class="abstract">
+          Low Earth orbit is becoming increasingly crowded with space debris, including old satellites, rocket stages and
+          fragments from collisions. This article explains the scale of the problem using data from the European Space
+          Agency, which shows that around 40,000 objects are tracked and that millions of smaller fragments are too small
+          to track. It then discusses the Kessler Syndrome, in which collisions create debris that causes further
+          collisions, and explains research showing that the debris population could keep growing even if no new
+          satellites were launched. Finally, it describes the RemoveDEBRIS mission, led by the University of Surrey, which
+          successfully tested a net and a harpoon to capture objects in orbit. The article concludes that preventing new
+          debris is not enough, and that active removal of large objects will be needed to keep space safe.
+        </p>
+      </section>
+
+      <!-- MAIN ARTICLE: everything inside #article-body is counted by the word counter -->
+      <div id="article-body">
+        <section class="card" id="introduction">
+          <h2>Introduction</h2>
+          <p>
+            Every day, people rely on satellites for navigation, weather forecasts, banking and the internet. However, the
+            region of space where most satellites operate is becoming crowded with space debris: old satellites, used
+            rocket stages and fragments from explosions and collisions. Because objects in low Earth orbit travel at around
+            7.8 kilometres per second, even a marble-sized fragment can badly damage a working satellite. This article
+            explains how much debris is in orbit, why scientists worry that the problem could grow out of control, and what
+            engineers, including researchers at the University of Surrey, are doing to remove it. It argues that preventing
+            new debris is no longer enough, and that the largest objects will need to be actively removed.
+          </p>
+        </section>
+
+        <section class="card" id="scale">
+          <h2>How big is the problem?</h2>
+          <p>
+            Space agencies track objects in orbit using radar and telescopes. According to the European Space Agency (ESA),
+            around 40,000 objects are now tracked by space surveillance networks, and only about 11,000 of these are working
+            satellites (<a class="cite" href="#ref-esa-a">European Space Agency, 2025a</a>). The rest are debris. Tracked
+            objects are mainly larger than about 10 cm, but most debris is much smaller. ESA's models estimate that there
+            are around 1.2 million pieces between 1 cm and 10 cm, and around 140 million between 1 mm and 1 cm
+            (<a class="cite" href="#ref-esa-b">European Space Agency, 2025b</a>). Figure 1 shows how quickly the numbers
+            increase as the size of the objects decreases.
+          </p>
+          <figure>
+            <div id="debrisChart" role="img" aria-label="Bar chart of estimated debris objects by size"></div>
+            <figcaption>
+              Figure 1: Estimated number of objects in Earth orbit by size (logarithmic scale). Data from
+              <a class="cite" href="#ref-esa-b">European Space Agency (2025b)</a>.
+            </figcaption>
+          </figure>
+          <p>
+            Small objects are a particular problem because they are too small to track, so satellites cannot avoid them,
+            yet they can still cause serious damage. The amount of debris also does not grow steadily: break-up events in
+            2024 alone added at least 3,000 new tracked objects
+            (<a class="cite" href="#ref-esa-a">European Space Agency, 2025a</a>).
+          </p>
+        </section>
+
+        <section class="card" id="kessler">
+          <h2>The Kessler Syndrome</h2>
+          <p>
+            In 1978, NASA scientists Donald Kessler and Burton Cour-Palais used a mathematical model to predict what would
+            happen as more satellites were launched
+            (<a class="cite" href="#ref-kessler">Kessler and Cour-Palais, 1978</a>). They showed that when two objects
+            collide, they break into many fragments, and each fragment can then hit other objects. Because the chance of a
+            collision depends on how many objects there are, the debris could eventually begin to create more debris by
+            itself, forming a debris belt around Earth. This chain reaction is now known as the Kessler Syndrome.
+          </p>
+          <p>
+            Later research suggests that this warning was correct. <a class="cite" href="#ref-liou">Liou and Johnson
+            (2006)</a> used NASA computer simulations to study what would happen if no new satellites were launched at all.
+            They found that the number of objects in low Earth orbit would still increase in the long term, because
+            collisions would produce new fragments faster than old debris falls back to Earth. This means that launching
+            fewer satellites cannot solve the problem by itself. Instead, Liou and Johnson argued that large objects already
+            in orbit, such as dead satellites and old rocket bodies, would need to be removed.
+          </p>
+        </section>
+
+        <section class="card" id="removal">
+          <h2>Cleaning up: active debris removal</h2>
+          <p>
+            Removing debris is technically difficult. Debris does not have handles or docking ports, it may be spinning,
+            and it travels at very high speeds. Engineers have therefore proposed several different capture methods,
+            including nets, harpoons, robotic arms and drag sails that slow objects down so that they burn up in the
+            atmosphere.
+          </p>
+          <p>
+            One of the most important tests of these ideas was RemoveDEBRIS, a mission led by the Surrey Space Centre at
+            the University of Surrey. The spacecraft was released from the International Space Station in 2018 and tested
+            several removal technologies in orbit
+            (<a class="cite" href="#ref-aglietti">Aglietti <em>et al.</em>, 2020</a>). Table 1 summarises the main
+            experiments.
+          </p>
+          <table>
+            <caption>Table 1: Debris removal technologies tested by the RemoveDEBRIS mission
+              (<a class="cite" href="#ref-aglietti">Aglietti <em>et al.</em>, 2020</a>;
+              <a class="cite" href="#ref-surrey">University of Surrey, 2019</a>).</caption>
+            <thead>
+              <tr><th>Technology</th><th>How it works</th><th>Result in orbit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Net</td><td>A net is fired so that it wraps around the target</td><td class="ok">Captured a small target satellite</td></tr>
+              <tr><td>Harpoon</td><td>A harpoon is fired into the target to hold on to it</td><td class="ok">Hit a target panel held on a 1.5 m arm</td></tr>
+              <tr><td>Vision-based navigation</td><td>Cameras and a laser sensor track the target</td><td class="ok">Tracked a target satellite</td></tr>
+              <tr><td>Drag sail</td><td>A large sail increases drag so the spacecraft falls back to Earth</td><td class="part">Problems during deployment</td></tr>
+            </tbody>
+          </table>
+          <p>
+            The harpoon test was particularly significant because it was the first time a harpoon had been used to capture
+            an object in orbit (<a class="cite" href="#ref-surrey">University of Surrey, 2019</a>). The drag sail did not
+            work exactly as planned, but <a class="cite" href="#ref-aglietti">Aglietti <em>et al.</em> (2020)</a> explain
+            that the lessons learned have since been used to improve later designs. This shows the value of testing in real
+            conditions rather than only on Earth.
+          </p>
+          <p>
+            However, these experiments used small targets released by the spacecraft itself. Real debris, such as a large
+            rocket body, is much heavier and may be tumbling. Removal is also expensive, and there are legal questions,
+            because each object still belongs to the country or company that launched it. Even so, because one large object
+            can break into thousands of fragments, removing even a few of the largest objects could prevent a great deal of
+            future debris.
+          </p>
+        </section>
+
+        <section class="card" id="conclusion">
+          <h2>Conclusion</h2>
+          <p>
+            Space debris is a growing threat to the satellites that modern life depends on. There are already tens of
+            thousands of tracked objects and millions of smaller fragments in orbit
+            (<a class="cite" href="#ref-esa-a">European Space Agency, 2025a</a>;
+            <a class="cite" href="#ref-esa-b">2025b</a>), and research going back to
+            <a class="cite" href="#ref-kessler">Kessler and Cour-Palais (1978)</a> shows that collisions could cause the
+            problem to grow by itself. Because the debris population may continue to increase even without new launches
+            (<a class="cite" href="#ref-liou">Liou and Johnson, 2006</a>), reducing new debris must be combined with
+            actively removing old objects. Missions such as RemoveDEBRIS have shown that technologies such as nets and
+            harpoons can work in orbit (<a class="cite" href="#ref-aglietti">Aglietti <em>et al.</em>, 2020</a>). The next
+            challenge is to scale these methods up to large, real debris and to agree who should pay for the clean-up, so
+            that low Earth orbit remains safe and useful for future generations.
+          </p>
+        </section>
+      </div>
+      <!-- END OF MAIN ARTICLE -->
+
+      <!-- PRESENTATION (Lab H4): export PowerPoint with narration as MP4 and upload with this exact file name -->
+      <section class="card" id="presentation">
+        <h2>Presentation</h2>
+        <p>Conference presentation: Clearing the Sky &ndash; How Space Debris Threatens Satellites and How We Can Remove It</p>
+        <video src="ENG0018 Presentation.mp4" width="800" height="450" controls></video>
+      </section>
+
+      <!-- Interactive quiz (not part of the article word count) -->
+      <section class="card quiz" id="quiz">
+        <h2>Test yourself</h2>
+        <p>Click an answer to check what you have learned.</p>
+
+        <div class="quiz-q">1. Roughly how many objects are tracked in Earth orbit?</div>
+        <div data-answer="b">
+          <button data-opt="a">About 4,000</button>
+          <button data-opt="b">About 40,000</button>
+          <button data-opt="c">About 4 million</button>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-q">2. What is the Kessler Syndrome?</div>
+        <div data-answer="c">
+          <button data-opt="a">Sickness astronauts get in orbit</button>
+          <button data-opt="b">Satellites slowly falling to Earth</button>
+          <button data-opt="c">Collisions creating debris that causes more collisions</button>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-q">3. Which technology did RemoveDEBRIS use for the first time in orbit?</div>
+        <div data-answer="a">
+          <button data-opt="a">A harpoon</button>
+          <button data-opt="b">A laser</button>
+          <button data-opt="c">A magnet</button>
+          <div class="feedback"></div>
+        </div>
+      </section>
+
+      <!-- REFERENCES (Cite Them Right Harvard; not included in the word count) -->
+      <section class="card" id="references">
+        <h2>References</h2>
+        <ol class="refs" style="list-style: none; padding-left: 0;">
+          <li id="ref-aglietti">
+            Aglietti, G.S. <em>et al.</em> (2020) &lsquo;The active space debris removal mission RemoveDebris. Part 2: in
+            orbit operations&rsquo;, <em>Acta Astronautica</em>, 168, pp. 310&ndash;322. Available at:
+            <a href="https://doi.org/10.1016/j.actaastro.2019.09.001" target="_blank" rel="noopener">https://doi.org/10.1016/j.actaastro.2019.09.001</a>
+            (Accessed: 9 December 2026).
+          </li>
+          <li id="ref-esa-a">
+            European Space Agency (2025a) <em>ESA Space Environment Report 2025</em>. Available at:
+            <a href="https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025" target="_blank" rel="noopener">https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025</a>
+            (Accessed: 9 December 2026).
+          </li>
+          <li id="ref-esa-b">
+            European Space Agency (2025b) <em>Space environment statistics</em>. Available at:
+            <a href="https://sdup.esoc.esa.int/discosweb/statistics/" target="_blank" rel="noopener">https://sdup.esoc.esa.int/discosweb/statistics/</a>
+            (Accessed: 9 December 2026).
+          </li>
+          <li id="ref-kessler">
+            Kessler, D.J. and Cour-Palais, B.G. (1978) &lsquo;Collision frequency of artificial satellites: the creation of
+            a debris belt&rsquo;, <em>Journal of Geophysical Research</em>, 83(A6), pp. 2637&ndash;2646. Available at:
+            <a href="https://doi.org/10.1029/JA083iA06p02637" target="_blank" rel="noopener">https://doi.org/10.1029/JA083iA06p02637</a>
+            (Accessed: 9 December 2026).
+          </li>
+          <li id="ref-liou">
+            Liou, J.-C. and Johnson, N.L. (2006) &lsquo;Risks in space from orbiting debris&rsquo;, <em>Science</em>,
+            311(5759), pp. 340&ndash;341. Available at:
+            <a href="https://doi.org/10.1126/science.1121337" target="_blank" rel="noopener">https://doi.org/10.1126/science.1121337</a>
+            (Accessed: 9 December 2026).
+          </li>
+          <li id="ref-surrey">
+            University of Surrey (2019) <em>Harpoon successfully captures space debris</em>. Available at:
+            <a href="https://www.surrey.ac.uk/news/harpoon-successfully-captures-space-debris" target="_blank" rel="noopener">https://www.surrey.ac.uk/news/harpoon-successfully-captures-space-debris</a>
+            (Accessed: 9 December 2026).
+          </li>
+        </ol>
+      </section>
+
+      <!-- TIME STAMP + WORD COUNT (code supplied by ENG0018, Lab H3) -->
+      <section class="meta">
+        <!-- Last commit time display -->
+        <div id="last-updated">Loading last update time...</div>
+        <!-- Verify Button -->
+        <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+          Verify Last Modified Time
+        </button>
+        <!-- Placeholder for total word count -->
+        <p id="totalWordCount"></p>
+      </section>
+    </main>
+  </div>
+
+  <button id="toTop" title="Back to top" aria-label="Back to top">&uarr;</button>
+
+  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+  <script>
+    async function getLastUpdatedTime() {
+      // >>> CHANGE THESE TWO LINES to your GitHub username and repository name <<<
+      const username = 'Lm-1027';
+      const repo = 'ENG0018';
+
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+          }
+        });
+        if (!response.ok) {
+          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+        const commits = await response.json();
+        if (commits && commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          // Displaying the time on load
+          document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        }
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+      }
+    }
+    // Function to verify the last update time by re-fetching it from the API
+    async function verifyLastUpdatedTime() {
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert("Last modified time has been successfully verified from GitHub API.");
+    }
+    // Initial load to display the time on page load
+    // (addEventListener is used so that the word count below can also run on load)
+    window.addEventListener('load', getLastUpdatedTime);
+  </script>
+
+  <!-- ////////////////////////////// Word count function ////////////////////////////// -->
+  <script>
+    // Function to calculate the word count for a specified section
+    function displayWordCount(sectionId) {
+      const text = document.getElementById(sectionId).textContent;
+      const wordArray = text.trim().split(/\s+/);
+      return wordArray.length;
+    }
+    // Counts the main article (introduction to conclusion, including headings, figure caption,
+    // table and in-text citations; excluding the abstract and the reference list)
+    function displayTotalWordCount() {
+      const totalWordCount = displayWordCount("article-body");
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+    window.addEventListener('load', displayTotalWordCount);
+  </script>
+
+  <!-- ////////////////////////////// Google chart (Figure 1) ////////////////////////////// -->
+  <script>
+    google.charts.load('current', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(drawChart);
+    function drawChart() {
+      const data = google.visualization.arrayToDataTable([
+        ['Size of object', 'Estimated number of objects', { role: 'style' }, { role: 'annotation' }],
+        ['Larger than 10 cm', 54000, '#1957b8', '54,000'],
+        ['1 cm to 10 cm', 1200000, '#f28c28', '1.2 million'],
+        ['1 mm to 1 cm', 140000000, '#c62828', '140 million']
+      ]);
+      const options = {
+        legend: { position: 'none' },
+        hAxis: { title: 'Estimated number of objects (logarithmic scale)', logScale: true, format: 'short' },
+        vAxis: { title: 'Size of object' },
+        chartArea: { left: 140, right: 30, top: 20, bottom: 60 },
+        fontName: 'Segoe UI',
+        annotations: { alwaysOutside: true }
+      };
+      const chart = new google.visualization.BarChart(document.getElementById('debrisChart'));
+      chart.draw(data, options);
+    }
+    window.addEventListener('resize', () => { if (window.google && google.visualization) drawChart(); });
+  </script>
+
+  <!-- ////////////////////////////// Interactive extras ////////////////////////////// -->
+  <script>
+    // Quiz
+    document.querySelectorAll('.quiz [data-answer]').forEach(q => {
+      q.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const correct = btn.dataset.opt === q.dataset.answer;
+          q.querySelectorAll('button').forEach(b => b.classList.remove('right', 'wrong'));
+          btn.classList.add(correct ? 'right' : 'wrong');
+          q.querySelector('.feedback').textContent = correct ? 'Correct!' : 'Not quite - try again.';
+        });
+      });
+    });
+
+    // Reading progress bar, back-to-top button and highlighting the current section in the contents
+    const progress = document.getElementById('progress');
+    const toTop = document.getElementById('toTop');
+    const tocLinks = document.querySelectorAll('nav.toc a');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (window.scrollY / max * 100) + '%';
+      toTop.style.display = window.scrollY > 600 ? 'block' : 'none';
+      let current = '';
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (s.getBoundingClientRect().top < 150) current = s.id;
+      });
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+  </script>
+</body>
+</html>
