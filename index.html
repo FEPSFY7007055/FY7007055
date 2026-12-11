@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Conference paper: Space Debris</title>
+  <title>Clearing the Sky: Space Debris</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
@@ -93,7 +93,7 @@
   <h2>Student URN: 7007055</h2>
 
   <hr>
-  <h2 style="font-family:calibri;"><b>Conference paper: Clearing the Sky - How Space Debris Threatens Satellites and How We Can Remove It</b></h2>
+  <h2 style="font-family:calibri;"><b>Clearing the Sky: How Space Debris Threatens Satellites and How We Can Remove It</b></h2>
   <hr>
 
   <!-- Table of contents -->
@@ -108,13 +108,13 @@
       <td><a href="#Introduction">Introduction</a></td>
     </tr>
     <tr>
-      <td><a href="#How big is the problem">How big is the problem?</a></td>
+      <td><a href="#How big is the problem">Extent of the problem</a></td>
     </tr>
     <tr>
-      <td><a href="#The Kessler Syndrome">The Kessler Syndrome</a></td>
+      <td><a href="#The Kessler Syndrome">Kessler and Cour-Palais</a></td>
     </tr>
     <tr>
-      <td><a href="#Cleaning up">Cleaning up: active debris removal</a></td>
+      <td><a href="#Cleaning up">Removal of existing debris</a></td>
     </tr>
     <tr>
       <td><a href="#Conclusion">Conclusion</a></td>
@@ -134,14 +134,7 @@
   <div class="section">
   <h3 id="Abstract">Abstract</h3>
   <p class="ex1 highlight">
-    Low Earth orbit is becoming increasingly crowded with space debris, including old satellites, rocket stages and
-    fragments from collisions. This article explains the scale of the problem using data from the European Space Agency,
-    which shows that around 40,000 objects are tracked and that millions of smaller fragments are too small to track.
-    It then discusses the Kessler Syndrome, in which collisions create debris that causes further collisions, and
-    explains research showing that the debris population could keep growing even if no new satellites were launched.
-    Finally, it describes the RemoveDEBRIS mission, led by the University of Surrey, which successfully tested a net and
-    a harpoon to capture objects in orbit. The article concludes that preventing new debris is not enough, and that
-    active removal of large objects will be needed to keep space safe.
+    Defunct satellites, upper stages and debris resulting from explosions and collisions all contribute to the population of man-made objects in orbit. The European Space Agency currently tracks about 40,000 such objects, but it is estimated that there are several million more, smaller, objects which cannot be detected. This paper looks at the extent of this problem and at Kessler's prediction of a runaway series of collisions producing ever more debris. It describes the findings of Liou and Johnson (2006), that there would be a continued increase in the number of objects in orbit, even with no further launches. It also describes one possible method of removing existing debris, tested under the RemoveDEBRIS programme, using a net and harpoon. As well as reducing the production of new debris, it is necessary to remove many of the existing larger objects.
   </p>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
@@ -151,13 +144,7 @@
   <div class="section">
   <h3 id="Introduction">Introduction</h3>
   <p class="ex1" id="Introduction_InText">
-    Every day, people rely on satellites for navigation, weather forecasts, banking and the internet. However, the
-    region of space where most satellites operate is becoming crowded with space debris: old satellites, used rocket
-    stages and fragments from explosions and collisions. Because objects in low Earth orbit travel at around 7.8
-    kilometres per second, even a marble-sized fragment can badly damage a working satellite. This article explains how
-    much debris is in orbit, why scientists worry that the problem could grow out of control, and what engineers,
-    including researchers at the University of Surrey, are doing to remove it. It argues that preventing new debris is
-    no longer enough, and that the largest objects will need to be actively removed.
+    Many aspects of everyday life depend on information provided by satellites, for example the weather and most financial transactions. There is an ever-increasing number of useless satellites, upper stages and other debris resulting from explosions and collisions occupying orbits. All these objects are moving at about 7.8 km/s relative to the Earth's surface, and so even quite small objects have sufficient energy to do considerable damage to an intact, working satellite. This paper describes the extent of the problem, Kessler and Cour-Palais' prediction, and possible counter-measures being investigated at the University of Surrey. Merely curbing the creation of further debris will not be adequate, and some means of removing existing objects, particularly the larger ones, is required.
   </p>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
@@ -165,44 +152,30 @@
 
   <!-- ////////////////////////////// How big is the problem ////////////////////////////// -->
   <div class="section">
-  <h3 id="How big is the problem">How big is the problem?</h3>
+  <h3 id="How big is the problem">Extent of the problem</h3>
   <p class="ex1" id="Problem_InText">
-    Space agencies track objects in orbit using radar and telescopes. According to the European Space Agency (ESA),
-    around 40,000 objects are now tracked by space surveillance networks, and only about 11,000 of these are working
-    satellites (<a href="#ESA2025a">European Space Agency, 2025a</a>). This means that roughly three out of every four
-    tracked objects are debris, as shown in Figure 1. Tracked objects are mainly larger than about 10 cm, but most debris
-    is much smaller. ESA's models estimate that there are around 1.2 million pieces between 1 cm and 10 cm, and around
-    140 million between 1 mm and 1 cm (<a href="#ESA2025b">European Space Agency, 2025b</a>).
+    A large number of objects in orbit can be detected and tracked with radar and optical telescopes. The European Space Agency currently tracks about 40,000 objects, about 11,000 of which are operational satellites (<a href="#ESA2025a">European Space Agency, 2025a</a>), so nearly three quarters are various types of debris (Figure 1).
     <br><br>
-    Small objects are a particular problem because they are too small to track, so satellites cannot avoid them, yet
-    they can still cause serious damage. The amount of debris also does not grow steadily: break-up events in 2024 alone
-    added at least 3,000 new tracked objects (<a href="#ESA2025a">European Space Agency, 2025a</a>).
+    All of these objects are likely to be fairly large, as the ground-based equipment is suitable for detecting objects 10 cm in size and larger. A very much greater number of objects will be considerably smaller. The <a href="#ESA2025b">European Space Agency (2025b)</a> estimates 1.2 million objects 1 cm to 10 cm in size, and 140 million 1 mm to 1 cm.
+    <br><br>
+    Objects in this size range are undesirable, as they cannot be tracked and avoided, but can still inflict damage. Also, the rate of build-up of the total number of objects varies, depending on the number of objects created by explosions. More than 3,000 new trackable objects have been added as a result of explosions and other break-ups during 2024 (<a href="#ESA2025a">European Space Agency, 2025a</a>).
   </p>
 
   <!-- Figure 1: Google pie chart -->
   <div id="chart_div" style="width:90%;max-width:700px;height:400px;margin-left:40px;"></div>
-  <p class="ex1 caption"><i>Figure 1: Tracked objects in Earth orbit, working satellites compared with debris. Data from
-    <a href="#ESA2025a">European Space Agency (2025a)</a>.</i></p>
+  <p class="ex1 caption">Figure 1. Of the roughly 40,000 tracked objects shown in the pie chart, around 11,000 are operational satellites and the rest are debris. Data from
+    <a href="#ESA2025a">European Space Agency (2025a)</a>.</p>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
   </div>
 
   <!-- ////////////////////////////// The Kessler Syndrome ////////////////////////////// -->
   <div class="section">
-  <h3 id="The Kessler Syndrome">The Kessler Syndrome</h3>
+  <h3 id="The Kessler Syndrome">Kessler and Cour-Palais</h3>
   <p class="ex1" id="Kessler_InText">
-    In 1978, NASA scientists Donald Kessler and Burton Cour-Palais used a mathematical model to predict what would
-    happen as more satellites were launched (<a href="#Kessler1978">Kessler and Cour-Palais, 1978</a>). They showed
-    that when two objects collide, they break into many fragments, and each fragment can then hit other objects. Because
-    the chance of a collision depends on how many objects there are, the debris could eventually begin to create more
-    debris by itself, forming a debris belt around Earth. This chain reaction is now known as the Kessler Syndrome.
+    <a href="#Kessler1978">Kessler and Cour-Palais (1978)</a> produced a model to predict the consequences of a continued increase in the number of satellites launched. If one object struck another, some of the resulting debris could in turn strike other objects, and so on. Clearly, the greater the total number of objects, the greater would be the chance of collisions, leading to a progressive and ever-increasing build-up of debris.
     <br><br>
-    Later research suggests that this warning was correct. <a href="#Liou2006">Liou and Johnson (2006)</a> used NASA
-    computer simulations to study what would happen if no new satellites were launched at all. They found that the
-    number of objects in low Earth orbit would still increase in the long term, because collisions would produce new
-    fragments faster than old debris falls back to Earth. This means that launching fewer satellites cannot solve the
-    problem by itself. Instead, Liou and Johnson argued that large objects already in orbit, such as dead satellites and
-    old rocket bodies, would need to be removed.
+    <a href="#Liou2006">Liou and Johnson (2006)</a> modelled the effect of ceasing all launches. Their calculations indicated that the total number of objects, particularly in low orbits, would continue to build up as the result of further collisions breaking up existing objects at a faster rate than natural decay to Earth. So ceasing launches would merely reduce the rate of increase. They felt that it was important to remove as many of the larger existing objects, in particular whole satellites and upper stages, as practicable.
   </p>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
@@ -210,16 +183,11 @@
 
   <!-- ////////////////////////////// Cleaning up ////////////////////////////// -->
   <div class="section">
-  <h3 id="Cleaning up">Cleaning up: active debris removal</h3>
+  <h3 id="Cleaning up">Removal of existing debris</h3>
   <p class="ex1" id="Removal_InText">
-    Removing debris is technically difficult. Debris does not have handles or docking ports, it may be spinning, and it
-    travels at very high speeds. Engineers have therefore proposed several different capture methods, including nets,
-    harpoons, robotic arms and drag sails that slow objects down so that they burn up in the atmosphere.
+    There are obvious difficulties in capturing and removing debris. Very few objects would be expected to have convenient features for attachment, and most would be rotating to some extent, as well as moving very rapidly. Various methods of grasping objects have been suggested, such as nets, harpoons, robotic arms, and so on. Alternatively, devices can be attached to increase drag so that the object decays and burns up on re-entry.
     <br><br>
-    One of the most important tests of these ideas was RemoveDEBRIS, a mission led by the Surrey Space Centre at the
-    University of Surrey. The spacecraft was released from the International Space Station in 2018 and tested several
-    removal technologies in orbit (<a href="#Aglietti2020">Aglietti et al., 2020</a>). Table 1 summarises the main
-    experiments.
+    A number of experiments to remove simulated debris were carried out by the Surrey Space Centre as part of the RemoveDEBRIS mission, after deployment from the International Space Station (<a href="#Aglietti2020">Aglietti et al., 2020</a>). A net was deployed which successfully enveloped a small satellite target. Various sensors, including a camera and a laser, were very successful in locating and tracking the target. A harpoon was fired at a target attached to the end of a 1.5 m boom and hit the target. A drag device was also deployed. Details of these four experiments are given in Table 1.
   </p>
 
   <p class="ex1"><b>Table 1: Debris removal technologies tested by the RemoveDEBRIS mission
@@ -241,7 +209,7 @@
       <td>Hit a target panel held on a 1.5 m arm</td>
     </tr>
     <tr>
-      <td>Vision-based navigation</td>
+      <td>Vision navigation</td>
       <td>Cameras and a laser sensor track the target</td>
       <td>Tracked a target satellite</td>
     </tr>
@@ -253,15 +221,9 @@
   </table>
 
   <p class="ex1" id="Removal2_InText">
-    The harpoon test was particularly significant because it was the first time a harpoon had been used to capture an
-    object in orbit (<a href="#Surrey2019">University of Surrey, 2019</a>). The drag sail did not work exactly as
-    planned, but <a href="#Aglietti2020">Aglietti et al. (2020)</a> explain that the lessons learned have since been used
-    to improve later designs. This shows the value of testing in real conditions rather than only on Earth.
+    It is worth noting that the harpoon experiment was a world first for this method of capturing an object (<a href="#Surrey2019">University of Surrey, 2019</a>). The drag device failed to deploy correctly, although much was learned about its design (<a href="#Aglietti2020">Aglietti et al., 2020</a>). It is clearly very useful to carry out trials of these devices in space, as many features would not be apparent from tests on the ground.
     <br><br>
-    However, these experiments used small targets released by the spacecraft itself. Real debris, such as a large rocket
-    body, is much heavier and may be tumbling. Removal is also expensive, and there are legal questions, because each
-    object still belongs to the country or company that launched it. Even so, because one large object can break into
-    thousands of fragments, removing even a few of the largest objects could prevent a great deal of future debris.
+    The targets used for the trials were all, however, fairly small and deployed from the parent vehicle. Real targets, for example, an upper stage, would be much larger and would probably be rotating. In addition, removal would be very expensive and there are legal problems over ownership of the object to be removed.
   </p>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
@@ -271,15 +233,7 @@
   <div class="section">
   <h3 id="Conclusion">Conclusion</h3>
   <p class="ex1" id="Conclusion_InText">
-    Space debris is a growing threat to the satellites that modern life depends on. There are already tens of
-    thousands of tracked objects and millions of smaller fragments in orbit (<a href="#ESA2025a">European Space Agency,
-    2025a</a>; <a href="#ESA2025b">2025b</a>), and research going back to <a href="#Kessler1978">Kessler and
-    Cour-Palais (1978)</a> shows that collisions could cause the problem to grow by itself. Because the debris
-    population may continue to increase even without new launches (<a href="#Liou2006">Liou and Johnson, 2006</a>),
-    reducing new debris must be combined with actively removing old objects. Missions such as RemoveDEBRIS have shown
-    that technologies such as nets and harpoons can work in orbit (<a href="#Aglietti2020">Aglietti et al., 2020</a>).
-    The next challenge is to scale these methods up to large, real debris and to agree who should pay for the clean-up,
-    so that low Earth orbit remains safe and useful for future generations.
+    There is a large amount of space debris which is potentially dangerous to many commercially valuable and other important satellites. It is thought that there are several million pieces as small as 1 cm or smaller, in addition to the tens of thousands currently catalogued by the European Space Agency (<a href="#ESA2025a">European Space Agency, 2025a</a>; <a href="#ESA2025b">2025b</a>). Impacts between these objects may generate further debris (<a href="#Kessler1978">Kessler and Cour-Palais, 1978</a>) and the population may grow with time, even in the absence of any further launches (<a href="#Liou2006">Liou and Johnson, 2006</a>). It is therefore desirable both to minimise the creation of new debris and to be able to remove existing objects. Various techniques, including nets and harpoons, have been successfully used to capture objects in orbit (<a href="#Aglietti2020">Aglietti et al., 2020</a>). Techniques to remove much larger objects remain to be developed, as do suitable funding and liability arrangements.
   </p>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
@@ -288,7 +242,7 @@
   <!-- ////////////////////////////// Presentation (Lab H4) ////////////////////////////// -->
   <div class="section">
   <h3 id="Presentation">Presentation</h3>
-  <p class="ex1">Conference Presentation: Clearing the Sky - How Space Debris Threatens Satellites</p>
+  <p class="ex1">In Clearing the Sky, I explain why the amount of debris in orbit could keep growing and how engineers at Surrey used a net and a harpoon to test ways of cleaning it up.</p>
   <video src="ENG0018 Presentation.mp4" width="800" height="450" controls style="margin-left:40px;max-width:90%;"></video>
 
   <p class="back"><a href="#Contents">Back to table of contents</a></p>
@@ -298,21 +252,29 @@
   <div class="section">
   <h3 id="Quiz">Quick quiz</h3>
   <p class="ex1">Test what you have learnt. Click an answer to check it.</p>
-  <p class="ex1">1. Roughly how many objects are tracked in Earth orbit?</p>
+  <p class="ex1">1. Of the roughly 40,000 orbital objects being tracked, how many are working satellites?</p>
   <p class="ex1">
-    <button class="w3-button w3-light-grey" onclick="checkAnswer(1, false)">About 4,000</button>
-    <button class="w3-button w3-light-grey" onclick="checkAnswer(1, true)">About 40,000</button>
-    <button class="w3-button w3-light-grey" onclick="checkAnswer(1, false)">About 4 million</button>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(1, true)">Around 11,000</button>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(1, false)">Around 29,000</button>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(1, false)">Around 40,000</button>
   </p>
   <p class="ex1" id="answer1"></p>
 
-  <p class="ex1">2. What did the RemoveDEBRIS mission use for the first time in orbit?</p>
+  <p class="ex1">2. What did Liou and Johnson predict would happen in low Earth orbit if all launches stopped?</p>
   <p class="ex1">
-    <button class="w3-button w3-light-grey" onclick="checkAnswer(2, false)">A laser</button>
-    <button class="w3-button w3-light-grey" onclick="checkAnswer(2, true)">A harpoon</button>
-    <button class="w3-button w3-light-grey" onclick="checkAnswer(2, false)">A magnet</button>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(2, false)">The debris population would shrink as fragments re-entered the atmosphere</button><br>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(2, false)">The debris population would stay roughly the same</button><br>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(2, true)">The debris population would keep growing as collisions created fragments faster than debris re-entered the atmosphere</button>
   </p>
   <p class="ex1" id="answer2"></p>
+
+  <p class="ex1">3. What did the RemoveDEBRIS harpoon strike during its test in orbit?</p>
+  <p class="ex1">
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(3, false)">A small satellite released by the spacecraft</button>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(3, true)">A target panel mounted on a 1.5 m arm</button>
+    <button class="w3-button w3-light-grey" onclick="checkAnswer(3, false)">A spent rocket stage</button>
+  </p>
+  <p class="ex1" id="answer3"></p>
 
   <p class="ex1">
     <button class="w3-button w3-blue" id="factButton">Show me a random space debris fact</button>
@@ -389,22 +351,27 @@
     // Check a quiz answer and show if it is right or wrong
     function checkAnswer(questionNumber, isCorrect) {
       var answer = document.getElementById("answer" + questionNumber);
+      var explanations = [
+        "Around 11,000 are operational satellites.",
+        "Objects already in orbit could still collide and produce new fragments.",
+        "The harpoon struck the target panel, while the net captured the small satellite."
+      ];
       if (isCorrect) {
-        answer.innerHTML = "Correct!";
+        answer.innerHTML = "Correct! " + explanations[questionNumber - 1];
         answer.style.color = "green";
       } else {
-        answer.innerHTML = "Not quite - try again.";
+        answer.innerHTML = "Not quite, try again.";
         answer.style.color = "red";
       }
     }
 
     // Show a random fact when the button is clicked
     var facts = [
-      "Objects in low Earth orbit travel at around 7.8 kilometres per second.",
-      "Only about 11,000 of the 40,000 tracked objects are working satellites.",
-      "There are around 140 million debris pieces between 1 mm and 1 cm in size.",
-      "The idea of the Kessler Syndrome was first published in 1978.",
-      "RemoveDEBRIS was led by the Surrey Space Centre at the University of Surrey."
+      "Objects in low Earth orbit travel at around 7.8 km/s.",
+      "The European Space Agency estimates that around 1.2 million pieces of orbital debris measure between 1 cm and 10 cm.",
+      "Breakups in 2024 alone added at least 3,000 newly tracked objects.",
+      "A single large object in orbit can break into thousands of fragments.",
+      "The University of Surrey’s RemoveDEBRIS project captured a small target satellite with a net in space."
     ];
 
     var factButton = document.getElementById("factButton");
