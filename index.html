@@ -40,13 +40,48 @@
       font-size: 18px;
     }
 
-    h3 {
+    h1, h2 {
       font-family: calibri;
       color: #1f3a60;
     }
 
+    h3 {
+      font-family: calibri;
+      font-size: 26px;
+      color: #1f3a60;
+      border-bottom: 3px solid #e65100;
+      padding-bottom: 5px;
+    }
+
+    a {
+      color: #1f5fa8;
+    }
+
     .highlight {
       background-color: #fff2cc;
+      padding: 15px;
+      border: 1px solid #f1d27a;
+    }
+
+    /* each section is shown as a panel */
+    .section {
+      background-color: #f5f7fb;
+      border: 1px solid #d0d7e2;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    /* link at the end of each section */
+    p.back {
+      text-align: right;
+      font-family: calibri;
+      font-size: 15px;
+      margin-right: 40px;
+    }
+
+    .caption {
+      color: #555555;
+      font-size: 16px;
     }
   </style>
 </head>
@@ -62,9 +97,9 @@
   <hr>
 
   <!-- Table of contents -->
-  <table>
+  <table id="Contents" style="width:45%;margin-bottom:25px;">
     <tr>
-      <th><h3 style="color:white;">Table of contents</h3></th>
+      <th><h3 style="color:white;border-bottom:none;">Table of contents</h3></th>
     </tr>
     <tr>
       <td><a href="#Abstract">Abstract</a></td>
@@ -96,7 +131,7 @@
   </table>
 
   <!-- ////////////////////////////// Abstract ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="Abstract">Abstract</h3>
   <p class="ex1 highlight">
     Low Earth orbit is becoming increasingly crowded with space debris, including old satellites, rocket stages and
@@ -109,8 +144,11 @@
     active removal of large objects will be needed to keep space safe.
   </p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// Introduction ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="Introduction">Introduction</h3>
   <p class="ex1" id="Introduction_InText">
     Every day, people rely on satellites for navigation, weather forecasts, banking and the internet. However, the
@@ -122,8 +160,11 @@
     no longer enough, and that the largest objects will need to be actively removed.
   </p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// How big is the problem ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="How big is the problem">How big is the problem?</h3>
   <p class="ex1" id="Problem_InText">
     Space agencies track objects in orbit using radar and telescopes. According to the European Space Agency (ESA),
@@ -140,11 +181,14 @@
 
   <!-- Figure 1: Google pie chart -->
   <div id="chart_div" style="width:100%;max-width:700px;height:400px;margin-left:40px;"></div>
-  <p class="ex1"><i>Figure 1: Tracked objects in Earth orbit, working satellites compared with debris. Data from
+  <p class="ex1 caption"><i>Figure 1: Tracked objects in Earth orbit, working satellites compared with debris. Data from
     <a href="#ESA2025a">European Space Agency (2025a)</a>.</i></p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// The Kessler Syndrome ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="The Kessler Syndrome">The Kessler Syndrome</h3>
   <p class="ex1" id="Kessler_InText">
     In 1978, NASA scientists Donald Kessler and Burton Cour-Palais used a mathematical model to predict what would
@@ -161,8 +205,11 @@
     old rocket bodies, would need to be removed.
   </p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// Cleaning up ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="Cleaning up">Cleaning up: active debris removal</h3>
   <p class="ex1" id="Removal_InText">
     Removing debris is technically difficult. Debris does not have handles or docking ports, it may be spinning, and it
@@ -217,8 +264,11 @@
     thousands of fragments, removing even a few of the largest objects could prevent a great deal of future debris.
   </p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// Conclusion ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="Conclusion">Conclusion</h3>
   <p class="ex1" id="Conclusion_InText">
     Space debris is a growing threat to the satellites that modern life depends on. There are already tens of
@@ -232,14 +282,20 @@
     so that low Earth orbit remains safe and useful for future generations.
   </p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// Presentation (Lab H4) ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="Presentation">Presentation</h3>
   <p class="ex1">Conference Presentation: Clearing the Sky - How Space Debris Threatens Satellites</p>
   <video src="ENG0018 Presentation.mp4" width="800" height="450" controls style="margin-left:40px;max-width:90%;"></video>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// Quiz ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="Quiz">Quick quiz</h3>
   <p class="ex1">Test what you have learnt. Click an answer to check it.</p>
   <p class="ex1">1. Roughly how many objects are tracked in Earth orbit?</p>
@@ -263,8 +319,11 @@
   </p>
   <p class="ex1" id="fact"></p>
 
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
+
   <!-- ////////////////////////////// References ////////////////////////////// -->
-  <hr>
+  <div class="section">
   <h3 id="References">References</h3>
   <p class="ex1" id="Aglietti2020">
     Aglietti, G.S. et al. (2020) 'The active space debris removal mission RemoveDebris. Part 2: in orbit operations',
@@ -299,7 +358,8 @@
     <a href="https://www.surrey.ac.uk/news/harpoon-successfully-captures-space-debris">https://www.surrey.ac.uk/news/harpoon-successfully-captures-space-debris</a>
     (Accessed: 9 December 2026).
   </p>
-  <hr>
+  <p class="back"><a href="#Contents">Back to table of contents</a></p>
+  </div>
 
   <!-- ////////////////////////////// Pie chart (Figure 1) ////////////////////////////// -->
   <script type="text/javascript">
@@ -316,7 +376,7 @@
       var options = {
         title: 'Tracked objects in Earth orbit (about 40,000 in total)',
         colors: ['#2e7d32', '#e65100'],
-        fontName: 'calibri'
+        backgroundColor: '#f5f7fb'
       };
 
       var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
